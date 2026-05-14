@@ -1,0 +1,224 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* We use a pseudo-element for the blur to ensure cross-browser compatibility and better performance */
+.backdropBlur {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.7); /* Deep dark, matching B2B dark modes */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: -1;
+}
+
+:global([data-theme='light']) .backdropBlur {
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.leftSection {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+/* LOGO */
+.logoGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logoMark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #b162ff 0%, #3291ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(50, 145, 255, 0.3);
+}
+
+.logoInner {
+  width: 12px;
+  height: 12px;
+  background: var(--bg-color);
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+
+.logoText {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+}
+
+/* NAVIGATION */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.navLink:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+:global([data-theme='light']) .navLink:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.navLink.active {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.navIcon {
+  opacity: 0.7;
+}
+.navLink.active .navIcon {
+  opacity: 1;
+  color: var(--primary-color);
+}
+
+.activeUnderline {
+  position: absolute;
+  bottom: -16px; /* Aligns with the bottom of the header */
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #b162ff, #3291ff);
+  border-radius: 2px 2px 0 0;
+}
+
+
+/* RIGHT SECTION */
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.resourceMenu {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.resourceMenu:hover { color: var(--text-primary); }
+
+.divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.1);
+}
+:global([data-theme='light']) .divider { background: rgba(0, 0, 0, 0.1); }
+
+.loginLink {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.loginLink:hover { color: var(--text-primary); }
+
+.ctaBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--text-primary);
+  color: var(--bg-color);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.1);
+}
+
+:global(.light) .ctaBtn {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.ctaBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
+}
+
+.ctaIcon {
+  color: var(--bg-color);
+}
+
+@media (max-width: 1024px) {
+  .resourceMenu, .divider {
+    display: none;
+  }
+  .container {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .logoText {
+    display: none;
+  }
+  .leftSection {
+    gap: 16px;
+  }
+  .nav {
+    gap: 2px;
+  }
+  .navLink {
+    padding: 8px 10px;
+  }
+  .navText {
+    display: none;
+  }
+  .navIcon {
+    width: 20px;
+    height: 20px;
+  }
+}

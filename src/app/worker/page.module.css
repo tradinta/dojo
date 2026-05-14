@@ -1,0 +1,325 @@
+.hubPage {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* WELCOME BANNER */
+.welcomeBanner {
+  background: linear-gradient(135deg, rgba(177, 98, 255, 0.1) 0%, rgba(50, 145, 255, 0.05) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.greeting {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.greetingSub {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+.greetingSub strong { color: var(--text-primary); font-weight: 600; }
+
+.trustScoreBadge {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  padding: 16px 24px;
+  border-radius: var(--border-radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 180px;
+  box-shadow: var(--shadow-sm);
+}
+
+.trustScoreLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.trustScoreValue {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--success-color);
+  line-height: 1;
+}
+
+.trustMax {
+  font-size: 1rem;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.trustProgress {
+  width: 100%;
+  height: 4px;
+  background: var(--bg-tertiary);
+  border-radius: 2px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.trustFill {
+  height: 100%;
+  background: var(--success-color);
+  border-radius: 2px;
+}
+
+
+/* METRICS GRID */
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.metricCard {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+}
+
+.metricHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.metricTitle {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.metricValue {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.metricDesc {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  margin-top: 8px;
+}
+
+.withdrawLink {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 8px;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+.withdrawLink:hover { color: var(--accent-color); text-decoration: underline; text-underline-offset: 4px; }
+
+
+/* SPLIT GRID */
+.splitGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.questsSection, .activitySection {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.viewAll {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.viewAll:hover { color: var(--text-primary); }
+
+.questList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.questCard {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all var(--transition-fast);
+}
+
+.questCard:hover {
+  border-color: var(--text-secondary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.questIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.questInfo {
+  flex-grow: 1;
+}
+
+.questTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.questMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+}
+
+.badgeLabel {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.dot { width: 4px; height: 4px; background: var(--border-color); border-radius: 50%; }
+
+.questPay {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-right: 16px;
+}
+
+.payAmount { font-size: 1.125rem; font-weight: 700; color: var(--success-color); }
+.payUnit { font-size: 0.65rem; color: var(--text-tertiary); text-transform: uppercase; }
+
+.startBtn {
+  background: var(--text-primary);
+  color: var(--bg-color);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+.startBtn:hover { opacity: 0.9; }
+
+
+/* ACTIVITY TIMELINE */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+  background: var(--border-color);
+}
+
+.timelineItem {
+  position: relative;
+  display: flex;
+  gap: 16px;
+}
+
+.timelineIcon {
+  position: absolute;
+  left: -20px;
+  width: 14px;
+  height: 14px;
+  background: var(--bg-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 2px;
+}
+.timelineIcon svg { background: var(--bg-color); }
+
+.timelineContent { display: flex; flex-direction: column; gap: 4px; }
+.timelineTitle { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); }
+.timelineEarned { font-size: 0.8125rem; font-weight: 500; color: var(--success-color); }
+.timelineTime { font-size: 0.75rem; color: var(--text-tertiary); }
+
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .splitGrid { grid-template-columns: 1fr; }
+  .metricsGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .welcomeBanner { flex-direction: column; text-align: center; gap: 24px; padding: 24px; }
+  .metricsGrid { grid-template-columns: 1fr; }
+  .questCard { flex-direction: column; align-items: flex-start; text-align: center; }
+  .questIcon { margin: 0 auto; }
+  .questInfo { width: 100%; }
+  .questMeta { justify-content: center; }
+  .questPay { margin-right: 0; margin-top: 12px; align-items: center; width: 100%; }
+  .startBtn { width: 100%; text-align: center; margin-top: 12px; }
+}

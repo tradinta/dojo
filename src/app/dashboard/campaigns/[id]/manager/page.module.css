@@ -1,0 +1,255 @@
+.managerPage {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.backLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-tertiary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: color var(--transition-fast);
+}
+.backLink:hover { color: var(--text-primary); }
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.badgeId { background: var(--bg-tertiary); border: 1px solid var(--border-color); padding: 4px 8px; border-radius: 6px; font-family: monospace; font-size: 0.8125rem; }
+
+.saveBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--text-primary);
+  color: var(--bg-color);
+  padding: 10px 24px;
+  border-radius: var(--border-radius-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: none;
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+.saveBtn:hover { opacity: 0.9; }
+
+/* LAYOUT */
+.layoutGrid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* NAV SIDEBAR */
+.sideNav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: sticky;
+  top: 100px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.navItem:hover { background: var(--bg-secondary); color: var(--text-primary); }
+.navActive { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+
+.navDivider { height: 1px; background: var(--border-color); margin: 12px 0; }
+
+.navItemDanger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--danger-color);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+.navItemDanger:hover { background: rgba(229,72,77,0.1); }
+
+/* SETTINGS AREA */
+.settingsArea {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 800px;
+}
+
+.settingsCard {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+/* Custom Toggle Switch Mock */
+.toggleSwitch {
+  width: 40px;
+  height: 24px;
+  background: var(--bg-tertiary);
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+}
+.toggleKnob {
+  position: absolute;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  background: var(--bg-color);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  transition: all 0.2s ease;
+}
+.toggleOn { right: 2px; background: white; }
+.toggleSwitch:has(.toggleOn) { background: var(--success-color); }
+.toggleOff { left: 2px; }
+
+/* FORMS */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.formGroup:last-child { margin-bottom: 0; }
+
+.formGroup label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.input, .select {
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  outline: none;
+  font-family: inherit;
+  transition: border-color var(--transition-fast);
+}
+.input:focus, .select:focus { border-color: var(--text-secondary); }
+.input:disabled, .select:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.inputWrapper { position: relative; display: flex; align-items: center; }
+.inputIcon { position: absolute; left: 16px; color: var(--text-tertiary); }
+.inputWithIcon {
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 12px 16px 12px 40px;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  outline: none;
+  font-family: monospace;
+}
+
+.splitRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.checkboxGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.checkLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400 !important;
+  color: var(--text-secondary) !important;
+  cursor: pointer;
+}
+.checkLabel input { width: 16px; height: 16px; accent-color: var(--text-primary); }
+
+/* DANGER ZONE */
+.dangerZoneCard {
+  background: transparent;
+  border: 1px solid rgba(229,72,77,0.3);
+  border-radius: var(--border-radius-lg);
+  padding: 32px;
+}
+
+.dangerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dangerDivider { height: 1px; background: rgba(229,72,77,0.1); margin: 24px 0; }
+
+.warnBtn { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); padding: 8px 16px; border-radius: 6px; font-weight: 600; font-size: 0.8125rem; cursor: pointer; }
+.warnBtn:hover { background: var(--bg-secondary); }
+
+.dangerBtn { display: flex; align-items: center; gap: 8px; background: rgba(229,72,77,0.1); border: 1px solid rgba(229,72,77,0.3); color: var(--danger-color); padding: 8px 16px; border-radius: 6px; font-weight: 600; font-size: 0.8125rem; cursor: pointer; transition: all var(--transition-fast); }
+.dangerBtn:hover { background: var(--danger-color); color: white; }
+
+@media (max-width: 1024px) {
+  .layoutGrid { grid-template-columns: 1fr; }
+  .sideNav { display: none; } /* Hide sticky nav on mobile */
+  .splitRow { grid-template-columns: 1fr; gap: 0; }
+  .checkboxGrid { grid-template-columns: 1fr; }
+}

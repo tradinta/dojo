@@ -1,0 +1,320 @@
+.workspacePage {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.workspaceHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.backLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-tertiary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: color var(--transition-fast);
+}
+.backLink:hover { color: var(--text-primary); }
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.badgeId { background: var(--bg-tertiary); border: 1px solid var(--border-color); padding: 4px 8px; border-radius: 6px; font-family: monospace; font-size: 0.8125rem; }
+.badgeConflict { background: rgba(245, 166, 35, 0.1); color: #F5A623; padding: 4px 8px; border-radius: 6px; font-size: 0.8125rem; font-weight: 600; border: 1px solid rgba(245, 166, 35, 0.2); }
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+.metaRow span { display: flex; align-items: center; gap: 6px; }
+.dot { width: 4px; height: 4px; background: var(--border-color); border-radius: 50%; }
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconBtn { background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--text-secondary); padding: 10px; border-radius: 8px; cursor: pointer; transition: all var(--transition-fast); }
+.iconBtn:hover { color: var(--text-primary); border-color: var(--text-secondary); }
+
+.secondaryBtn { display: flex; align-items: center; gap: 8px; background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-primary); padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.875rem; transition: all var(--transition-fast); cursor: pointer; }
+.secondaryBtn:hover { background: var(--bg-secondary); }
+
+
+/* LAYOUT */
+.mainLayout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 32px;
+  align-items: start;
+}
+
+/* CONFLICT LIST */
+.reviewSection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.conflictList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.conflictCard {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  display: flex;
+  overflow: hidden;
+  transition: all var(--transition-fast);
+}
+
+.resolvedCard {
+  opacity: 0.6;
+  border-color: var(--success-color);
+}
+
+.assetPreview {
+  width: 300px;
+  background: var(--bg-tertiary);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.assetImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.resolvedOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--success-color);
+  font-weight: 600;
+  font-size: 1.125rem;
+  backdrop-filter: blur(4px);
+}
+
+.labelsPanel {
+  flex-grow: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--bg-color);
+}
+
+.labelsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.timeInfo { font-size: 0.75rem; color: var(--text-tertiary); font-weight: 400; }
+
+.labelsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.labelOption {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.labelOption:not(.labelMuted):not(.labelSelected):hover {
+  border-color: var(--text-secondary);
+  transform: translateY(-2px);
+}
+
+.labelSelected {
+  background: rgba(48, 164, 108, 0.05);
+  border-color: var(--success-color);
+  box-shadow: inset 0 0 0 1px var(--success-color);
+}
+
+.labelMuted {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.labelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.workerInfo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.trustScore {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.labelValue {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+  padding: 12px 0;
+}
+
+.selectBtn {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 8px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.75rem;
+  transition: all var(--transition-fast);
+}
+.labelOption:hover .selectBtn {
+  background: var(--text-primary);
+  color: var(--bg-color);
+}
+
+.winnerBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: var(--success-color);
+  color: var(--bg-color);
+  padding: 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+
+/* SIDEBAR */
+.contextSidebar {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contextCard {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+}
+
+.cardTitle { font-size: 1rem; font-weight: 600; margin-bottom: 12px; }
+
+.instructionEditor {
+  width: 100%;
+  min-height: 120px;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  resize: vertical;
+  margin-bottom: 12px;
+  outline: none;
+  font-family: inherit;
+}
+.instructionEditor:focus { border-color: var(--text-secondary); }
+
+.saveBtn { background: var(--text-primary); color: var(--bg-color); padding: 10px; border-radius: 6px; font-weight: 600; font-size: 0.875rem; border: none; cursor: pointer; }
+.saveBtn:hover { opacity: 0.9; }
+
+.logicList { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.logicList li { display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; color: var(--text-secondary); background: var(--bg-color); padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border-color); }
+
+.secondaryBtnFull { width: 100%; background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-primary); padding: 10px; border-radius: 6px; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: background var(--transition-fast); }
+.secondaryBtnFull:hover { background: var(--bg-tertiary); }
+
+.budgetRow { display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 12px; }
+.budgetRow strong { color: var(--text-primary); font-size: 1.125rem; }
+
+.progressBar { width: 100%; height: 6px; background: var(--bg-tertiary); border-radius: 3px; overflow: hidden; }
+.progressFill { height: 100%; background: var(--text-primary); }
+
+.budgetWarning { display: flex; align-items: flex-start; gap: 8px; background: rgba(245, 166, 35, 0.1); border: 1px solid rgba(245, 166, 35, 0.2); color: #F5A623; padding: 12px; border-radius: 6px; font-size: 0.75rem; line-height: 1.4; font-weight: 500; }
+
+@media (max-width: 1200px) {
+  .mainLayout { grid-template-columns: 1fr; }
+  .contextSidebar { position: static; }
+  .conflictCard { flex-direction: column; }
+  .assetPreview { width: 100%; height: 200px; }
+}
+
+@media (max-width: 768px) {
+  .labelsGrid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,155 @@
+.submissionsPage {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.metricCard {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+}
+
+.metricHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.metricTitle {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.metricValue {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.metricDesc {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  margin-top: 8px;
+}
+
+/* LOG CONTAINER */
+.logContainer {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.toolbar {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tab {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 6px 16px;
+  border-radius: 20px;
+  color: var(--text-tertiary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.tab:hover { color: var(--text-primary); }
+.activeTab { background: var(--bg-color); border-color: var(--border-color); color: var(--text-primary); box-shadow: var(--shadow-sm); }
+
+
+/* TABLE */
+.tableWrapper { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; padding: 16px 24px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary); font-weight: 600; border-bottom: 1px solid var(--border-color); white-space: nowrap; }
+.table td { padding: 20px 24px; font-size: 0.875rem; color: var(--text-secondary); border-bottom: 1px solid var(--border-color); vertical-align: top; }
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+.tdId { font-family: monospace; font-size: 0.75rem; color: var(--text-tertiary); background: var(--bg-secondary); padding: 4px 8px; border-radius: 4px; display: inline-block; }
+
+.tdQuest { font-weight: 600; color: var(--text-primary); }
+
+.tdType { display: flex; align-items: center; gap: 6px; font-size: 0.8125rem; }
+
+.tdDate { font-size: 0.8125rem; color: var(--text-tertiary); }
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.approved { background: rgba(48, 164, 108, 0.1); color: var(--success-color); }
+.pending { background: rgba(245, 166, 35, 0.1); color: #F5A623; }
+.rejected { background: rgba(229, 72, 77, 0.1); color: var(--danger-color); }
+
+.rejectionReason {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  background: var(--bg-secondary);
+  padding: 8px;
+  border-radius: 6px;
+  border-left: 2px solid var(--danger-color);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.appealBtn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.appealBtn:hover { background: var(--bg-color); }
+
+.tdAmount { font-weight: 700; color: var(--text-secondary); }
+.amountEarned { color: var(--success-color); }
+
+@media (max-width: 1024px) {
+  .metricsGrid { grid-template-columns: 1fr; }
+}
